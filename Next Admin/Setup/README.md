@@ -14,6 +14,11 @@ npm install @prisma/client@7 @prisma/adapter-pg pg dotenv
 npm install @prisma/adapter-pg pg
 ```
 
+## Install Next Admin
+```
+npx @premieroctet/next-admin-cli@latest init
+```
+
 #
 ```
 npx prisma
