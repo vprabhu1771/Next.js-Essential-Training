@@ -118,3 +118,124 @@ export default prisma;
 ```bash
 npm run dev
 ```
+
+
+#------
+
+```bash
+npx create-next-app@latest my-app --yes
+
+cd my-app
+
+code .
+```
+
+```
+npx @premieroctet/next-admin-cli@latest init
+```
+
+```
+prisma\schema.prisma
+```
+
+```
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+  importFileExtension = "ts" // or "" depending on your bundler/tsconfig
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Category {
+  id    Int     @id @default(autoincrement())
+  name String  @unique
+}
+```
+```
+npx @premieroctet/next-admin-cli@latest init
+```
+
+```bash
+app\admin\[[...nextadmin]]\page.tsx
+```
+
+```tsx
+import { Suspense } from "react";
+import { PromisePageProps } from "@premieroctet/next-admin";
+import { getNextAdminProps } from "@premieroctet/next-admin/appRouter";
+import { NextAdmin } from "@premieroctet/next-admin/adapters/next";
+import PageLoader from "@premieroctet/next-admin/pageLoader";
+import { prisma } from "@/lib/prisma";
+import "@/app/globals.css";
+
+import options from "../../../nextAdminOptions";
+
+export const instant = false;
+
+export default async function AdminPage(props: PromisePageProps) {
+  const params = await props.params;
+  const searchParams = await props.searchParams;
+
+  const nextAdminProps = await getNextAdminProps({
+    params: params.nextadmin,
+    searchParams,
+    basePath: "/admin",
+    apiBasePath: "/api/admin",
+    prisma,
+    options,
+  });
+
+  console.log("RESOURCES:", nextAdminProps.resources);
+
+  return (
+    <Suspense fallback={<PageLoader />}>
+      <NextAdmin pageLoader={<PageLoader />} {...nextAdminProps} />
+    </Suspense>
+  );
+}
+```
+
+```
+node_modules\@premieroctet\next-admin\dist\utils\prisma-runtime.mjs
+```
+
+```mjs
+import { Prisma } from "./../generated/prisma/client.mjs";
+export { Prisma };
+```
+
+```
+app\api\admin\[[...nextadmin]]\route.ts
+```
+
+```ts
+import prisma from "../../../../prisma";
+import { createHandler } from "@premieroctet/next-admin/appHandler";
+import options from "../../../../nextAdminOptions";
+
+const { run } = createHandler({
+  apiBasePath: "/api/admin",
+  prisma,
+  options
+});
+
+export { run as DELETE, run as GET, run as POST };
+```
+
+
+
+4. Restart Next.js
+```
+rm -rf .next
+npm run dev
+```
+
+
