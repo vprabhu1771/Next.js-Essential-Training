@@ -1,3 +1,5 @@
+# 1 - Basic Routing Setup
+
 Create Folder Under src -> app
 
 for eg:
@@ -6,21 +8,26 @@ products
 
 inside products folder create file called page.tsx
 
-page.tsx
+`page.tsx`
 
+```tsx
 export default function Products(){
     return <h1>products page</h1>
 }
+```
 
-URL
-
+```
 http://localhost:3000/products
-
+```
 
 let's create another folder inside products -> [productsid]
 
-inside [productsid] folder create file called page.tsx
+inside `[productsid]` folder create file called page.tsx
 
+
+`page.tsx`
+
+```
 export default function ProductsDetail(
     {params}:{params:{productsid:string}}
 )
@@ -32,7 +39,8 @@ export default function ProductsDetail(
     );
 
 }
+```
 
-URL
-
+```
 http://localhost:3000/products/2
+```
