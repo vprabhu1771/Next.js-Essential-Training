@@ -33,5 +33,5 @@ export default function Home() {
 }
 ```
 
-![Image](3.PNG)
-![Image](4.PNG)
+![Image](1.PNG)
+![Image](2.PNG)
