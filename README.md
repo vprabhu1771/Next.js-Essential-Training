@@ -4,3 +4,8 @@
 ```
 https://www.youtube.com/watch?v=QXxy8Uv1LnQ
 ```
+
+##  Learn Next.js Parallel Routes In 16 Minutes 
+```
+https://www.youtube.com/watch?v=wi8kF8UniUI
+```
